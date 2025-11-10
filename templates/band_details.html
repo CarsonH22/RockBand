@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>{{ band.name }}</h1>
+<p>Genre: {{ band.genre }}</p>
+
+<h2>Albums:</h2>
+<ul>
+  {% for album in band.albums %}
+    <li>
+      <strong>{{ album.title }}</strong> ({{ album.release_year }})
+      <br>
+      Collaborating Bands:
+      <ul>
+        {% for other_band in album.bands %}
+          {% if other_band.id != band.id %}
+            <li>{{ other_band.name }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
