@@ -63,7 +63,6 @@ def add_band():
             HomeLocation=request.form['homelocation']
         )
         db.session.add(new_band)
-        db.session.commit()
         return redirect(url_for('index'))
     return render_template('add_band.html')
 
@@ -91,9 +90,14 @@ def add_album():
             BandID=request.form['bandid']
         )
         db.session.add(new_album)
-        db.session.commit()
         return redirect(url_for('index'))
     return render_template('add_album.html', bands=bands)
+
+@app.route('/bands/<int:band_id>')
+def show_band(band_id):
+    band = Band.query.get_or_404(band_id)
+    return render_template('band_detail.html', band=band)
+
 
 @app.route('/bands/view')
 def view_by_band():

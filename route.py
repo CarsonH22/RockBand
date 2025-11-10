@@ -1,6 +1,8 @@
 # routes.py
-from flask import render_template
+from flask import Flask, render_template
 from models import Band
+
+app = Flask(__name__)
 
 @app.route('/bands/<int:band_id>')
 def show_band(band_id):
