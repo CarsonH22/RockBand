@@ -148,6 +148,36 @@ def delete_membership(id):
     db.session.commit()
     flash('Membership removed', 'success')
     return redirect(url_for('view_by_band'))
+# models.py
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+# Association table for the many-to-many relationship
+band_album = db.Table('band_album',
+    db.Column('band_id', db.Integer, db.ForeignKey('bands.id'), primary_key=True),
+    db.Column('album_id', db.Integer, db.ForeignKey('albums.id'), primary_key=True)
+)
+
+class Band(db.Model):
+    __tablename__ = 'bands'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    genre = db.Column(db.String(100))
+    
+    albums = db.relationship('Album', secondary=band_album, back_populates='bands')
+
+class Album(db.Model):
+    __tablename__ = 'albums'
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100), nullable=False)
+    release_year = db.Column(db.Integer)
+
+    bands = db.relationship('Band', secondary=band_album, back_populates='albums')
+@app.route('/albums/<int:album_id>')
+def show_album(album_id):
+    album = Album.query.get_or_404(album_id)
+    return render_template('album_detail.html', album=album)
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -1,0 +1,9 @@
+<h1>{{ album.title }}</h1>
+<p>Released: {{ album.release_year }}</p>
+
+<h3>Bands on this album:</h3>
+<ul>
+  {% for band in album.bands %}
+    <li>{{ band.name }}</li>
+  {% endfor %}
+</ul>
